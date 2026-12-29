@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProjectOne.View.MainPage"
+             Title="MainPage"
+             Style="{StaticResource FindCityPageStyle}">
+
+
+    <Grid>
+        <VerticalStackLayout
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="40">
+
+            <Label
+                Text="Weather App"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Image
+                Source="mainicon.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a hovercraft number nine">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToFindCityCommand}" />
+                </Image.GestureRecognizers>
+
+            </Image>
+                
+
+
+
+                <Label
+                Text="Tap here"
+                FontSize="30"
+                TextColor="{StaticResource Primary}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToFindCityCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

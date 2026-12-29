@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+
+    <!-- =========
+         PRIMARY (ACCENT)
+         ========= -->
+    <Color x:Key="Primary">#22C55E</Color>
+    <Color x:Key="PrimaryDark">#18A34A</Color>
+    <Color x:Key="PrimaryLight">#2ED16A</Color>
+
+
+    <Color x:Key="PrimaryText">#0B0D10</Color>
+    <Color x:Key="Secondary">#1E2935</Color>
+    <Color x:Key="SecondaryDark">#18212B</Color>
+    <Color x:Key="SecondaryLight">#243241</Color>
+    <Color x:Key="Tertiary">#141A21</Color>
+    <!-- app background -->
+    <Color x:Key="TertiaryDark">#0F1318</Color>
+    <!-- deepest background -->
+
+    <!-- =========
+         BACKGROUND (explicit for clarity)
+         ========= -->
+    <Color x:Key="Background">#141A21</Color>
+    <Color x:Key="BackgroundDark">#0F1318</Color>
+
+    <!-- =========
+         TEXT
+         ========= -->
+    <Color x:Key="TextPrimary">#E8EEF5</Color>
+    <Color x:Key="TextSecondary">#B7C3D1</Color>
+    <Color x:Key="TextTertiary">#7F8EA3</Color>
+    <Color x:Key="TextDisabled">#5B6777</Color>
+
+    <!-- =========
+         BORDERS / DIVIDERS
+         ========= -->
+    <Color x:Key="Border">#2B3B4D</Color>
+    <Color x:Key="Divider">#1E2935</Color>
+
+    <!-- =========
+         INPUTS / CONTROLS
+         ========= -->
+    <Color x:Key="ControlBackground">#1E2935</Color>
+    <Color x:Key="ControlBackgroundFocused">#243241</Color>
+    <Color x:Key="ControlPlaceholder">#7F8EA3</Color>
+
+    <!-- =========
+         STATUS COLORS (optional, future-proof)
+         ========= -->
+    <Color x:Key="Success">#22C55E</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Danger">#EF4444</Color>
+    <Color x:Key="Info">#38BDF8</Color>
+
+    <!-- =========
+         LEGACY / TEMPLATE KEYS (keep MAUI happy)
+         ========= -->
+    <Color x:Key="PrimaryDarkText">#E8EEF5</Color>
+    <Color x:Key="SecondaryDarkText">#B7C3D1</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+    <!-- =========
+         BRUSHES
+         ========= -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDark}" />
+
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="SecondaryDarkBrush" Color="{StaticResource SecondaryDark}" />
+    <SolidColorBrush x:Key="SecondaryLightBrush" Color="{StaticResource SecondaryLight}" />
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource Background}" />
+    <SolidColorBrush x:Key="BackgroundDarkBrush" Color="{StaticResource BackgroundDark}" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiary}" />
+
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource Border}" />
+</ResourceDictionary>

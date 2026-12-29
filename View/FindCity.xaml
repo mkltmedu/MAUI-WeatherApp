@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ProjectOne.View.FindCity"
+    Title="FindCity"
+    x:Name="ThisPage"
+    Style="{StaticResource FindCityPageStyle}">
+
+    <VerticalStackLayout Spacing="10">
+    
+        <!-- Header -->
+        <VerticalStackLayout 
+            BackgroundColor="{StaticResource Secondary}"
+            Padding="24,48,24,24"
+            Spacing="6">
+            
+            <Label
+                Style="{StaticResource FindCityCityNameLabelStyle}"
+                Text="{Binding SelectedCity.LocalizedName, Mode=TwoWay}" />
+
+            <Label
+                Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                Text="{Binding WeatherText}" />
+
+            <Label
+                Style="{StaticResource FindCityPrecipLabelStyle}"
+                Text="{Binding HasPrecipitation, Converter={StaticResource RainingOrNot}}" />
+
+            
+
+            <Label
+                Style="{StaticResource FindCityTemperatureLabelStyle}"
+                Text="{Binding TemperatureValue, StringFormat='{0}°C'}"
+                HorizontalOptions="End"
+                Margin="0,48,0,0" />
+
+            <Label Style="{StaticResource FindCityWeatherTextLabelStyle}" Text="Tap for more info" HorizontalTextAlignment="Center"/>
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding OpenFiveDayForecast}" />
+            </VerticalStackLayout.GestureRecognizers>
+        </VerticalStackLayout>
+      
+
+
+        <!-- Search Panel -->
+        <VerticalStackLayout 
+            Padding="20,20,20,20"
+            Spacing="12"
+            BackgroundColor="{StaticResource SecondaryDark}">
+            
+            <Label 
+                Style="{StaticResource FindCityCityPromptLabelStyle}" 
+                Text="City:" />
+
+            <Entry
+                x:Name="queryEntry"
+                Style="{StaticResource FindCityQueryEntryStyle}"
+                Text="{Binding Query, Mode=TwoWay}"
+                Placeholder="Type a city and press Enter"
+                ReturnType="Search"
+                ReturnCommand="{Binding Search.SearchCommand}"
+                ReturnCommandParameter="{Binding Query}" />
+
+            <Button
+                Style="{StaticResource FindCitySearchButtonStyle}"
+                Text="Search"
+                Command="{Binding Search.SearchCommand}"
+                CommandParameter="{Binding Query}" />
+        </VerticalStackLayout>
+
+        <!-- Content Area with Cities List -->
+        <CollectionView
+          BackgroundColor="Transparent"
+          Margin="0"
+          ItemsSource="{Binding CityCollection}"
+          SelectionMode="Single"
+          SelectedItem="{Binding SelectedCity, Mode=TwoWay}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout 
+                      BackgroundColor="{StaticResource SecondaryLight}"
+                      Margin="12,0,12,12">
+                        <Label
+                          Style="{StaticResource FindCityCityListItemLabelStyle}"
+                          Text="{Binding LocalizedName}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>   
+
+
+
+    </VerticalStackLayout>
+</ContentPage>

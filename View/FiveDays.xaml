@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProjectOne.View.FiveDays"
+             Title="FiveDays"
+             Style="{StaticResource FindCityPageStyle}">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header with City Name and Headline -->
+        <VerticalStackLayout 
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Secondary}"
+            Padding="24,48,24,24"
+            Spacing="6">
+            
+            <Label 
+                Text="{Binding SelectedCity.LocalizedName, StringFormat='5-Day Forecast for {0}'}"
+                Style="{StaticResource FindCityCityNameLabelStyle}"
+                HorizontalTextAlignment="Center"/>
+
+            <Label 
+                Text="{Binding HeadlineText}"
+                Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                HorizontalTextAlignment="Center"
+                Margin="0,10,0,0"/>
+
+            <Button Text="Save Forceast" 
+                    Style="{StaticResource FindCityStyle}" 
+                    Command="{Binding SaveForecastCommand}"
+                    IsEnabled="{Binding CanSaveForecast}"
+                    ></Button>
+        </VerticalStackLayout>
+
+        <!-- Daily Forecasts Collection -->
+        <CollectionView
+            Grid.Row="1"
+            BackgroundColor="Transparent"
+            Margin="0"
+            ItemsSource="{Binding DailyForecasts}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout 
+                        BackgroundColor="{StaticResource SecondaryLight}"
+                        Padding="20"
+                        Margin="12,12,12,0"
+                        Spacing="8">
+                        
+                        <!-- Date -->
+                        <Label
+                            Style="{StaticResource FindCityCityNameLabelStyle}"
+                            Text="{Binding Date, StringFormat='{0:dddd, MMMM dd}'}"
+                            FontSize="18"/>
+
+                        <!-- Temperature Range -->
+                        <HorizontalStackLayout Spacing="10">
+                            <Label
+                                Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                                Text="High:"/>
+                            <Label
+                                Style="{StaticResource FindCityTemperatureLabelStyle}"
+                                FontSize="16"
+                                Text="{Binding Temperature.Maximum.Value, StringFormat='{0:F0}°C'}"/>
+                            <Label
+                                Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                                Text="Low:"
+                                Margin="20,0,0,0"/>
+                            <Label
+                                Style="{StaticResource FindCityTemperatureLabelStyle}"
+                                FontSize="16"
+                                Text="{Binding Temperature.Minimum.Value, StringFormat='{0:F0}°C'}"/>
+                        </HorizontalStackLayout>
+
+                        <!-- Day Conditions -->
+                        <Label
+                            Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                            Text="{Binding Day.IconPhrase, StringFormat='Day: {0}'}"/>
+
+                        <!-- Night Conditions -->
+                        <Label
+                            Style="{StaticResource FindCityWeatherTextLabelStyle}"
+                            Text="{Binding Night.IconPhrase, StringFormat='Night: {0}'}"/>
+
+                        <!-- Precipitation Probability -->
+                        <Label
+                            Style="{StaticResource FindCityPrecipLabelStyle}"
+                            Text="{Binding Day.PrecipitationProbability, StringFormat='Precipitation: {0}%'}"
+                            IsVisible="{Binding Day.PrecipitationProbability}"/>
+                        
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button
+            Text="Back to Search"
+            Style="{StaticResource FindCityButtonStyle}"
+            BackgroundColor="{StaticResource Primary}"
+            Command="{Binding GoBackCommand}"
+            Grid.Row="2"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            Margin="24,24,24,24"/>
+    </Grid>
+</ContentPage>

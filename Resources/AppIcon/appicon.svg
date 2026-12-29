@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    width="512"
+    height="512"
+    viewBox="0 0 512 512"
+    xmlns="http://www.w3.org/2000/svg">
+
+	<!-- Background -->
+	<rect
+        x="16"
+        y="16"
+        width="480"
+        height="480"
+        rx="96"
+        fill="#0F172A" />
+
+	<!-- Sun -->
+	<circle
+        cx="300"
+        cy="170"
+        r="44"
+        fill="#FACC15" />
+
+	<!-- Sun rays -->
+	<g stroke="#FACC15" stroke-width="12" stroke-linecap="round">
+		<line x1="300" y1="100" x2="300" y2="76"/>
+		<line x1="300" y1="264" x2="300" y2="240"/>
+		<line x1="230" y1="170" x2="206" y2="170"/>
+		<line x1="394" y1="170" x2="370" y2="170"/>
+		<line x1="250" y1="120" x2="232" y2="102"/>
+		<line x1="350" y1="220" x2="368" y2="238"/>
+	</g>
+
+	<!-- Cloud -->
+	<path
+        d="
+            M220 240
+            C220 210, 260 200, 290 215
+            C300 185, 350 185, 365 220
+            C395 220, 410 245, 400 270
+            C400 295, 380 310, 350 310
+            H240
+            C215 310, 200 290, 205 265
+            C200 250, 205 235, 220 240
+            Z"
+        fill="#7DD3FC" />
+
+	<!-- Home outline -->
+	<path
+        d="
+            M160 300
+            L256 220
+            L352 300
+            V380
+            H300
+            V340
+            H212
+            V380
+            H160
+            Z"
+        fill="none"
+        stroke="#4ADE80"
+        stroke-width="16"
+        stroke-linejoin="round"
+        stroke-linecap="round" />
+
+</svg>

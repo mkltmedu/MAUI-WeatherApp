@@ -1,0 +1,44 @@
+========================================
+5-Day Forecast for Vantaa
+Generated: Wednesday, 31 December 2025 21.43.36
+========================================
+
+Headline: Snowfall from late Thursday night into Friday evening will total 10-15 cm
+
+Date: Wednesday, December 31, 2025
+----------------------------------------
+High: -9°C
+Low: -15°C
+Day: Sunny
+Night: Mostly cloudy
+
+Date: Thursday, January 01, 2026
+----------------------------------------
+High: -3°C
+Low: -5°C
+Day: Cloudy
+Night: Snow
+
+Date: Friday, January 02, 2026
+----------------------------------------
+High: -2°C
+Low: -5°C
+Day: Snow
+Night: Flurries
+
+Date: Saturday, January 03, 2026
+----------------------------------------
+High: -3°C
+Low: -8°C
+Day: Snow
+Night: Snow
+
+Date: Sunday, January 04, 2026
+----------------------------------------
+High: -6°C
+Low: -9°C
+Day: Cloudy
+Night: Mostly cloudy
+
+========================================
+File saved to: C:\Ohjelmointi\Mobiiliohjelmointi\ProjectOne\Forecast_Vantaa_20251231_214336.txt
